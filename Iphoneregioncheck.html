@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>iPhone Region Checker</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f2f2f2;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .box{
+      background:white;
+      padding:30px;
+      border-radius:15px;
+      width:350px;
+      text-align:center;
+      box-shadow:0 0 15px rgba(0,0,0,0.15);
+    }
+
+    h2{
+      margin-bottom:20px;
+    }
+
+    input{
+      width:90%;
+      padding:12px;
+      font-size:18px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      text-transform:uppercase;
+      outline:none;
+    }
+
+    button{
+      margin-top:15px;
+      padding:12px 25px;
+      border:none;
+      background:#0071e3;
+      color:white;
+      font-size:16px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#005bb5;
+    }
+
+    #result{
+      margin-top:20px;
+      font-size:20px;
+      font-weight:bold;
+      color:#333;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>iPhone Region Checker</h2>
+
+  <input 
+    type="text" 
+    id="model" 
+    placeholder="Enter Model Number"
+    oninput="this.value = this.value.toUpperCase()"
+  >
+
+  <br>
+
+  <button onclick="checkRegion()">Check Region</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+
+function checkRegion() {
+
+  let model = document.getElementById("model").value.trim().toUpperCase();
+
+  let regions = {
+    "LL/A": "United States 🇺🇸",
+    "ZP/A": "Hong Kong / Macau 🇭🇰",
+    "CH/A": "China 🇨🇳",
+    "J/A": "Japan 🇯🇵",
+    "B/A": "United Kingdom 🇬🇧",
+    "KH/A": "South Korea 🇰🇷",
+    "MY/A": "Malaysia 🇲🇾",
+    "SG/A": "Singapore 🇸🇬",
+    "TH/A": "Thailand 🇹🇭",
+    "IN/A": "India 🇮🇳",
+    "VN/A": "Vietnam 🇻🇳",
+    "AE/A": "UAE 🇦🇪",
+    "ZA/A": "Singapore / Malaysia 🇸🇬",
+    "C/A": "Canada 🇨🇦"
+  };
+
+  let found = "Unknown Region ❌";
+
+  for (let code in regions) {
+    if (model.endsWith(code)) {
+      found = regions[code];
+      break;
+    }
+  }
+
+  document.getElementById("result").innerHTML = found;
+}
+
+</script>
+
+</body>
+</html>
